@@ -39,6 +39,8 @@ toolCalls := message.ParseToolCalls(response)
 fmt.Println(message.StripMarkup(response))
 ```
 
+For Olala it keeps only the final channel.
+
 `TextAfterToolCalls` returns the text after the last tool call.
 
 ## Each model family writes a tool call in its own way
@@ -54,6 +56,7 @@ fmt.Println(message.StripMarkup(response))
 | `FormatGPT` | `.FUNC_NAME <\|message\|>JSON_ARGS` |
 | `FormatPhi` | Standard JSON with its own turn markers |
 | `FormatLFM` | LFM2 Python style calls, `<\|tool_call_start\|>[funcname(key="value")]<\|tool_call_end\|>` |
+| `FormatOlala` | `<toolcalls><call><name>funcname</name><arguments>{...}</arguments></call></toolcalls>` in the tools channel |
 | `FormatAuto` | No known format was found. |
 
 ## Find the format
