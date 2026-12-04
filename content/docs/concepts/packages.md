@@ -36,7 +36,7 @@ This is the package that most programs import. It has about 250 functions in the
 - **Memory.** `GetMemory`, `MemoryClear`, `MemorySeqRm`, and the other sequence operations.
 - **State.** `StateSaveFile`, `StateLoadFile`.
 - **LoRA.** `AdapterLoraInit`, `SetAdaptersLora`.
-- **Extended batches.** `BatchExtInit`, `BatchExtAddToken`, `BatchExtSetPos`, `BatchExtSetDecisionOrder`, `Process`.
+- **Extended batches.** `BatchExtInit`, `BatchExtAddToken`, `BatchExtSetPos`, `BatchExtSetPoolSpan`, `BatchExtSetAttnScope`, `Process`.
 - **Backends.** `GGMLBackendLoadAll`, `GGMLBackendDeviceCount`, `GGMLBackendDeviceName`, `GGMLBackendLoadErrors`.
 
 ## pkg/mtmd
@@ -51,6 +51,8 @@ This is the package that most programs import. It has about 250 functions in the
 - `HelperGenAudioInit` makes speech from text, for a model that can talk.
 - `HelperResamplerInit` changes the sample rate of a stream of audio.
 - `GenAudioG2P` gives the phonemes of a word for a speech model.
+- `GenStateInit` and `GenAudioProcess` run one step of a speech model with a state of its own.
+- `InputChunkSave` and `InputChunkLoad` save the metadata of a chunk, for example with the KV cache.
 - `SupportVision` and `SupportAudio` report what the model accepts. `HelperGetCapabilities` reports all of them at once.
 
 ## pkg/download

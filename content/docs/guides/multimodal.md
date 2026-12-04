@@ -159,6 +159,8 @@ yzma 1.34.0 adds more input fields. A value of 0 uses the model default.
 
 `GenAudioG2P` gives the phonemes of a word, for a model that has a letter to sound model. It returns an empty string when the model has none.
 
+yzma 1.35.0 adds a lower level API. `GenStateInit` makes a state of its own for one speech stream, and `GenAudioProcess` runs one step with it. Your program drives the model and collects the audio. Calls with different states can run at the same time. `GenAudioGetInfo` reports the audio generation model, and `GenInputDefault` gives its tuned input.
+
 See the [`tts`](https://github.com/hybridgroup/yzma/tree/main/examples/tts) example for the complete program.
 
 ## Video
@@ -222,6 +224,8 @@ parts := []*mtmd.InputPart{
 
 mtmd.TokenizeFromParts(mtmdCtx, output, parts, true)
 ```
+
+`InputChunkSave` saves the metadata of a chunk, for example with the KV cache. It does not save the image or audio data. `InputChunkLoad` restores it as a placeholder that cannot be encoded. These need yzma 1.35.0.
 
 ## Speed
 

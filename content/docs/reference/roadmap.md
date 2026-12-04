@@ -19,6 +19,19 @@ That page gives a table for each area. Each row names a `llama.cpp` function and
 
 Backend, Model, Vocab, Context, Backend Sampling, Speculative Decoding, Memory, Batch, Sampling, Logging, Performance, Chat, State, LoRA, and mtmd.
 
+## New in yzma 1.35.0
+
+- Pool spans and attention scopes replace the decision order and the decision group of `llama.cpp` b12921. `BatchExtSetPoolSpan` and `BatchExtSetPoolSpanType` mark the questions and the options of a decision head, and `GetEmbeddingsPoolSpan` reads one score for each option. `BatchExtSetAttnScope` packs the questions of lfm3-d1. The old calls are deprecated.
+- `exp/decide` uses pool spans for Clef and Decision 2.0. These models need `llama.cpp` b12921 or later, which is v1.1.1.
+- `ModelDFlashVariant` and `ModelDFlashSelectorTopK` describe a DFlash draft model. `GetCtxOther` returns the context paired with a draft context.
+- The mtmd audio generation state. `GenStateInit`, `GenAudioProcess`, `GenInputDefault`, `GenAudioGetInfo` and `GenAudioReadTensor` run one step of a speech model with a state of its own. `HelperGenAudioMaxFrames`, `HelperGenAudioNextIsText` and `HelperGenAudioGetLogitBias` add to the helper.
+- `InputChunkSave` and `InputChunkLoad` save the metadata of a chunk, for example with the KV cache. `InputChunkGetPlaceholder` gives a copy with no image or audio data.
+- `HelperGetNTokens`, `HelperGetNPos`, `HelperEvalChunkSingle`, `HelperDecodeImageChunk`, `HelperImageGetDecoderPos`, `HelperGetMediaMeta` and `GetVideoConfig` are more mtmd helpers. `BitmapIsVoice`, `BitmapSetMergeable`, `BitmapSetIsVideo` and `BitmapSetTranscript` set the kind of a bitmap.
+- `pkg/message` reads Olala tool calls with `FormatOlala`. Tool call parsing for GPT, LFM, Mistral and Qwen is more robust, and so is the repair of broken JSON.
+- The download progress bar no longer panics when a size is unknown.
+- The browser gets pool spans and attention scopes. These need `llama.cpp` v1.1.1, which has ABI 16.
+- A library from b12921 or later needs yzma 1.35.0.
+
 ## New in yzma 1.34.0
 
 - `HelperGenAudioInput` has `Speed`, `Loudness`, `SpeakerRefText`, `CFGScale` and `FlowSteps` for text to speech.
@@ -94,12 +107,12 @@ These mtmd functions have no wrapper yet.
 
 ## WebAssembly
 
-The browser shim uses ABI 15. 228 functions reach WebAssembly. 220 of them are complete and 8 are partial. All of them also have a wrapper on a host. The whole extended batch API is in the browser, also the embedding calls.
+The browser shim uses ABI 16. 230 functions reach WebAssembly. 222 of them are complete and 8 are partial. All of them also have a wrapper on a host. The whole extended batch API is in the browser, also the embedding calls.
 
 The browser package takes audio input, but it doesn't make audio. It doesn't support video, LoRA adapters, saving state to a file, or quantization. It saves context state in memory. See [WebAssembly](/docs/concepts/webassembly/).
 
 ## How the bindings stay correct
 
-`yzma-checker` compares the FFI parameter types, the return types, and the constants of yzma against the `llama.cpp` headers of the build that yzma installs. It checks 330 bindings, 191 constants, 4 callbacks, and 6 function pointer members.
+`yzma-checker` compares the FFI parameter types, the return types, and the constants of yzma against the `llama.cpp` headers of the build that yzma installs. It checks 362 bindings, 221 constants, 4 callbacks, and 6 function pointer members.
 
 The tests also run automatically when there is a new release of `llama.cpp`.

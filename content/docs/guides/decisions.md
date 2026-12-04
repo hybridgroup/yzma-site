@@ -27,7 +27,7 @@ The config file holds the token ids and the calibration temperatures. Download i
 Some of these families work in a different way.
 
 - d1 and Decision 3.0 take a nil state. Decision 3.0 also takes a question with no text.
-- Clef and Decision 2.0 have a decision head in the `llama.cpp` graph. yzma marks the question and the options in an extended batch.
+- Clef and Decision 2.0 have a decision head in the `llama.cpp` graph. yzma marks the question and each option as a pool span in an extended batch. Since yzma 1.35.0 this needs `llama.cpp` b12921 or later, which is v1.1.1.
 - Clef reads all the questions of `DecideMany` in one prompt, so one answer depends on the others.
 - lfm3-d1 reads up to 16 questions of `DecideMany` in one pass, as llama-server does. So one answer depends on the others. This needs yzma 1.34.0 and `llama.cpp` v1.1.0. An older library reads each question on its own.
 - For Decision 2.0, the confidence is 1 minus the normalized entropy.
@@ -119,7 +119,7 @@ results, err := d.DecideMany(state, []decide.Question{q1, q2, q3}, "")
 
 The package also builds with TinyGo for the browser and runs on `pkg/llamawasm`. Asking many questions about one state needs a `llama.cpp` module with ABI 10 or later. An older module still works, and decodes each question on its own. See the [`wasm/decide`](https://github.com/hybridgroup/yzma/tree/main/examples/wasm/decide) example.
 
-A model that loads with `decide.Open`, such as Julia-1 or Laya, needs yzma 1.29.1 or later in the browser. Clef and Decision 2.0 need yzma 1.30.0 and a `llama.cpp` module with ABI 11 or later, which is v0.7.0 or later. [Jeyzma](https://jeyzma.com) runs these models in a page.
+A model that loads with `decide.Open`, such as Julia-1 or Laya, needs yzma 1.29.1 or later in the browser. Clef and Decision 2.0 need yzma 1.30.0 and a `llama.cpp` module with ABI 11 or later, which is v0.7.0 or later. With yzma 1.35.0 they need ABI 16, which is v1.1.1. [Jeyzma](https://jeyzma.com) runs these models in a page.
 
 ## The example
 
