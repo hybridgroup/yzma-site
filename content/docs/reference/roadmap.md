@@ -19,6 +19,18 @@ That page gives a table for each area. Each row names a `llama.cpp` function and
 
 Backend, Model, Vocab, Context, Backend Sampling, Speculative Decoding, Memory, Batch, Sampling, Logging, Performance, Chat, State, LoRA, and mtmd.
 
+## New in yzma 1.36.0
+
+- The browser formats a chat with more than one message. `ChatApplyTemplateMessages` takes a template and a list of messages, and `ChatBuiltinTemplates` lists the templates built into `llama.cpp`.
+- The browser gets `Detokenize` in the shim, the rest of the context and model parameters, and more accessors. `MtmdHelperBitmapInitFromBuf`, `MtmdBitmapSetMergeable`, `MtmdInputChunkGetPlaceholder`, `MtmdHelperGetNTokens`, `MtmdHelperGetNPos` and `MtmdLogSet` are more mtmd helpers. These need `llama.cpp` v1.2.0, which has ABI 17.
+- `ModelNLayerSWA` gives the number of sliding window attention layers. `NSpansMax` gives the most pool spans that one microbatch accepts.
+- `FtypeMostlyPTQ1_0` and `GGMLTypePTQ1_0` for PTQ1_0 models. `GenAudioTypeReverb` for the Reverb speech models.
+- `template.Options` has `BOSToken` and `EOSToken` for templates that use them.
+- `VideoInitParams.NoPixelAspect` and `InitOpt.AudioResampleSinc` match the new mtmd structs.
+- Tool call parsing for GPT, LFM, Mistral, Olala, Qwen, Gemma and GLM stops at the end of each call and respects JSON strings. It repairs more broken JSON.
+- `yzma install` uses the new OpenVINO asset names, and it reports that there is no macOS x64 build from b13190. `VerifyInstall` checks the kind of each entry.
+- A library from b13263 or later needs yzma 1.36.0.
+
 ## New in yzma 1.35.0
 
 - Pool spans and attention scopes replace the decision order and the decision group of `llama.cpp` b12921. `BatchExtSetPoolSpan` and `BatchExtSetPoolSpanType` mark the questions and the options of a decision head, and `GetEmbeddingsPoolSpan` reads one score for each option. `BatchExtSetAttnScope` packs the questions of lfm3-d1. The old calls are deprecated.
@@ -107,12 +119,12 @@ These mtmd functions have no wrapper yet.
 
 ## WebAssembly
 
-The browser shim uses ABI 16. 230 functions reach WebAssembly. 222 of them are complete and 8 are partial. All of them also have a wrapper on a host. The whole extended batch API is in the browser, also the embedding calls.
+The browser shim uses ABI 17. 247 functions reach WebAssembly. 239 of them are complete and 8 are partial. All of them also have a wrapper on a host. The whole extended batch API is in the browser, also the embedding calls.
 
 The browser package takes audio input, but it doesn't make audio. It doesn't support video, LoRA adapters, saving state to a file, or quantization. It saves context state in memory. See [WebAssembly](/docs/concepts/webassembly/).
 
 ## How the bindings stay correct
 
-`yzma-checker` compares the FFI parameter types, the return types, and the constants of yzma against the `llama.cpp` headers of the build that yzma installs. It checks 362 bindings, 221 constants, 4 callbacks, and 6 function pointer members.
+`yzma-checker` compares the FFI parameter types, the return types, and the constants of yzma against the `llama.cpp` headers of the build that yzma installs. It checks 363 bindings, 224 constants, 4 callbacks, and 6 function pointer members.
 
 The tests also run automatically when there is a new release of `llama.cpp`.
