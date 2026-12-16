@@ -117,7 +117,7 @@ prompt, err := template.ApplyWithTools(tmpl, messages, tools, true)
 
 A model must be trained for tool calls to make one. Qwen2.5-0.5B-Instruct is about the smallest that works.
 
-`llamawasm.ChatApplyTemplate` takes one message only. Use `pkg/template` for a conversation with turns.
+`llamawasm.ChatApplyTemplate` takes one message only. `llamawasm.ChatApplyTemplateMessages` takes a conversation with turns. It needs ABI 17, which is v1.2.0, and it only knows the templates built into `llama.cpp`. Use `pkg/template` for a Jinja template or for tools.
 
 The shim has no end of turn token, so the WebAssembly build uses the end of sequence token's text and tries a short list of the usual markers. A host build reads the token itself.
 

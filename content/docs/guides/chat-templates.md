@@ -77,6 +77,17 @@ prompt, err := template.ApplyWithOptions(tmpl, messages, true, opts)
 
 Thinking mode is on by default. A model whose template does not use this variable ignores the setting.
 
+## BOS and EOS tokens
+
+Some templates put the BOS or EOS token in the prompt. Set them in `Options` for such a template. Both are empty by default.
+
+```go
+opts := template.DefaultOptions()
+opts.BOSToken = "<s>"
+```
+
+This needs yzma 1.36.0.
+
 ## Templates with tools
 
 A model that calls tools needs the tool definitions in the prompt.
