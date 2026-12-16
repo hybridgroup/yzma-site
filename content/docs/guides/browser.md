@@ -123,7 +123,7 @@ The shim has no end of turn token, so the WebAssembly build uses the end of sequ
 
 ## Typed decisions
 
-The [`exp/decide`](/docs/guides/decisions/) package also builds for the browser. It runs a System One model that answers a typed question with a probability for each option. The [`wasm/decide`](https://github.com/hybridgroup/yzma/tree/main/examples/wasm/decide) example is a page for it.
+The [`exp/decide`](/docs/guides/decisions/) package also builds for the browser. It runs a System One model that answers a typed question with a probability for each option. The [`wasm/decide`](https://github.com/hybridgroup/yzma/tree/main/examples/wasm/decide) example is a page for it. [Jeyzma](https://jeyzma.com) is a larger page with ten models. See [Typed decisions](/docs/guides/decisions/#in-the-browser) for the list.
 
 `DecideMany` reads the state once and then asks each question. For this it needs a context where the sequences share one cache. Set these `ContextParams` fields to make one.
 

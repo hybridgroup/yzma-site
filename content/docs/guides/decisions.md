@@ -119,7 +119,9 @@ results, err := d.DecideMany(state, []decide.Question{q1, q2, q3}, "")
 
 The package also builds with TinyGo for the browser and runs on `pkg/llamawasm`. Asking many questions about one state needs a `llama.cpp` module with ABI 10 or later. An older module still works, and decodes each question on its own. See the [`wasm/decide`](https://github.com/hybridgroup/yzma/tree/main/examples/wasm/decide) example.
 
-A model that loads with `decide.Open`, such as Julia-1 or Laya, needs yzma 1.29.1 or later in the browser. Clef and Decision 2.0 need yzma 1.30.0 and a `llama.cpp` module with ABI 11 or later, which is v0.7.0 or later. With yzma 1.35.0 they need ABI 16, which is v1.1.1. [Jeyzma](https://jeyzma.com) runs these models in a page.
+A model that loads with `decide.Open`, such as Julia-1 or Laya, needs yzma 1.29.1 or later in the browser. Clef and Decision 2.0 need yzma 1.30.0 and a `llama.cpp` module with ABI 11 or later, which is v0.7.0 or later. With yzma 1.35.0 they need ABI 16, which is v1.1.1.
+
+[Jeyzma](https://jeyzma.com) runs these models in a page. Its list has Julia-1, Laya, d1-omni 600M, Decision 3.0 edge, d1 2B, d1 3B and d1-Omni 2B, which load with `decide.Open`. It also has Jev-Style, JevK5 and decider, which load with their config files. A model file must be smaller than 2 GB to fit in a browser, so the larger models such as Lev, Kev and Clef do not run there.
 
 ## The example
 
